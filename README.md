@@ -1,27 +1,39 @@
-# Evil Star GPT — Safe Recovery Workspace
+# Evil Star GPT — Recovered Web Client
 
-This repository currently contains the deployment documentation and a safe, authenticated, general-purpose AI chat backend scaffold.
+This repository contains the recovered 155-file browser client and a safe, authenticated AI chat backend foundation.
 
-## Import status
-The recovered browser archive contains 155 original website files. It is packaged locally in the release archive, but the original HTML/assets have **not yet been imported into this GitHub repository**. Do not deploy this repository as the finished website yet.
+## Supabase project
+- Project: `evil-star-gpt`
+- Ref: `igqfhvbpdqpomrpihldh`
+- Region: `eu-central-1`
+- API URL: `https://igqfhvbpdqpomrpihldh.supabase.co`
+- Public frontend key: `sb_publishable_k_AADbqX7C6fewlpuIMGJg_PHr6_NBi`
 
-## Included in this repository
-- `docs/RECOVERY-AUDIT.md` — recovered frontend/backend references.
-- `docs/INTEGRATION-GAPS.md` — missing production dependencies.
-- `docs/DEPLOYMENT.md` — deployment sequence.
-- `docs/SAFE-SCOPE.md` — permitted product scope.
-- `wrangler.jsonc` — Cloudflare Workers Static Assets configuration.
-- `supabase/config.toml`, migration and `ai-chat` Edge Function — starter backend.
+The public key is intended for browser use. Never commit service-role keys, provider keys, payment secrets, or private credentials.
 
-## Service status
-- Original EvilGPT backend was not present in the supplied archive.
-- The connected Supabase projects were paused/inactive during inspection.
-- No production AI provider secret is configured.
-- The recovered static frontend still references its original Supabase project and server endpoints.
-- No public deployment has been completed.
+## Included
+- Recovered browser pages and bundled assets from the 155-file archive.
+- Supabase migration with owner-scoped chat sessions/messages and RLS.
+- Supabase Edge Function `ai-chat`, requiring a valid JWT.
+- Cloudflare Worker Static Assets configuration.
+- Recovery, deployment, and integration audit documents.
+
+## Current deployment status
+- Supabase database migration: applied.
+- Supabase Edge Function `ai-chat`: deployed and active.
+- AI provider routing: awaiting server-side `AI_PROVIDER_API_KEY`, `AI_PROVIDER_BASE_URL`, and `AI_DEFAULT_MODEL` secrets.
+- Recovered frontend still references the original backend endpoints; a frontend adapter/migration is required before its login/chat flows use this new Supabase project.
+- Cloudflare Worker: not yet deployed.
+- GitHub import of original 155 files: pending binary-safe Git transport; see `PUSH-TO-GITHUB.md`.
+
+## Static preview
+Run a local HTTP server from the repository root:
+
+```bash
+python3 -m http.server 8788
+```
+
+Open `http://localhost:8788/chat.html`. Static preview does not restore backend features until the integration is completed.
 
 ## Safe operation
-This workspace is for a general-purpose assistant with authenticated chat and private conversation storage. It does not implement malware, credential theft, covert remote access, command-and-control, unauthorized exploitation, evasion, or arbitrary remote command execution.
-
-## Security
-Never commit service-role keys, provider API keys, payment secrets, passwords, or tokens. Use platform secret stores.
+This is a general-purpose assistant foundation. It does not implement malware, credential theft, covert access, command-and-control, unauthorized exploitation, evasion, or arbitrary remote command execution.
