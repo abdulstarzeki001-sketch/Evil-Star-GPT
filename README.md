@@ -1,23 +1,27 @@
-# Evil Star GPT — Recovered Client
+# Evil Star GPT — Safe Recovery Workspace
 
-This repository is the recovery and deployment workspace for the supplied EvilGPT browser archive.
+This repository currently contains the deployment documentation and a safe, authenticated, general-purpose AI chat backend scaffold.
 
-## Status
-- Original browser bundle: recovered locally as 155 website files.
-- Deployment foundation and audit documentation: committed.
-- Original EvilGPT backend: not included in supplied archive.
-- Supabase production project: not currently connected to an active matching project.
-- Live AI inference: not enabled until a provider and server-side secret are configured.
+## Import status
+The recovered browser archive contains 155 original website files. It is packaged locally in the release archive, but the original HTML/assets have **not yet been imported into this GitHub repository**. Do not deploy this repository as the finished website yet.
 
-## Documentation
-- docs/RECOVERY-AUDIT.md
-- docs/INTEGRATION-GAPS.md
-- docs/DEPLOYMENT.md
+## Included in this repository
+- `docs/RECOVERY-AUDIT.md` — recovered frontend/backend references.
+- `docs/INTEGRATION-GAPS.md` — missing production dependencies.
+- `docs/DEPLOYMENT.md` — deployment sequence.
+- `docs/SAFE-SCOPE.md` — permitted product scope.
+- `wrangler.jsonc` — Cloudflare Workers Static Assets configuration.
+- `supabase/config.toml`, migration and `ai-chat` Edge Function — starter backend.
 
-## Runtime
-The included wrangler.jsonc configures Cloudflare Workers Static Assets. Deploy only after confirming Cloudflare Workers Builds/CLI authentication and serving all local assets.
+## Service status
+- Original EvilGPT backend was not present in the supplied archive.
+- The connected Supabase projects were paused/inactive during inspection.
+- No production AI provider secret is configured.
+- The recovered static frontend still references its original Supabase project and server endpoints.
+- No public deployment has been completed.
 
-The static pages still contain references to the original EvilGPT Supabase project and its server endpoints. Do not expect the original login, model routing, image handling, TTS, payment, or chat to work from static hosting alone. Do not redirect them to a different database without completing and verifying the backend migration.
+## Safe operation
+This workspace is for a general-purpose assistant with authenticated chat and private conversation storage. It does not implement malware, credential theft, covert remote access, command-and-control, unauthorized exploitation, evasion, or arbitrary remote command execution.
 
 ## Security
-Never commit Supabase service-role keys, provider API keys, payment secrets, passwords, or tokens. Use platform secret stores.
+Never commit service-role keys, provider API keys, payment secrets, passwords, or tokens. Use platform secret stores.
